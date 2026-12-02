@@ -91,7 +91,7 @@ button { color: inherit; }
 .panel-heading { margin: 0 0 24px; text-align: center; }
 .panel-heading h2, .dialog-header h2 { margin: 0; color: var(--text-primary); font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
 .after-login-ad-stage[hidden] { display: none !important; }
-.before-login-ad-dialog { width: auto; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 18px; overflow: auto; border: 1px solid var(--card-border); border-radius: 18px; color: var(--text-primary); background: var(--modal-bg); box-shadow: 0 28px 90px rgba(0,0,0,.45); opacity: 0; transform: translateY(8px) scale(.985); transition: opacity .2s ease, transform .2s ease; }
+.before-login-ad-dialog { box-sizing: border-box; width: auto; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 18px; overflow-x: hidden; overflow-y: auto; border: 1px solid var(--card-border); border-radius: 18px; color: var(--text-primary); background: var(--modal-bg); box-shadow: 0 28px 90px rgba(0,0,0,.45); opacity: 0; transform: translateY(8px) scale(.985); transition: opacity .2s ease, transform .2s ease; }
 .before-login-ad-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
 .before-login-ad-dialog.is-closing { opacity: 0; transform: translateY(5px) scale(.99); }
 .before-login-ad-dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(5px); }
@@ -103,6 +103,8 @@ button { color: inherit; }
 .ad-pause-hint { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; color: #fff; background: rgba(2, 6, 23, .72); font-size: 11px; line-height: 1.4; pointer-events: none; }
 .before-ad-stage { position: relative; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .before-ad-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ad-progress { height: 4px; margin-top: 14px; overflow: hidden; border-radius: 999px; background: var(--divider); }
+.ad-progress span { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(1); transform-origin: left center; }
 .ad-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px 0; }
 .ad-sequence-count { margin: 0; color: var(--text-muted); font-size: 12px; font-weight: 600; }
 .ad-countdown-label { margin: 0; color: var(--text-secondary); font-size: 13px; font-weight: 600; }

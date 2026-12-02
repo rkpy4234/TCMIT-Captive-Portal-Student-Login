@@ -246,6 +246,7 @@
     const skipButton = document.getElementById("before_login_ads_skip");
     const countLabel = document.getElementById("before_login_ad_count");
     const countdownLabel = document.getElementById("before_login_ad_countdown");
+    const progress = document.getElementById("before_login_ad_progress");
     const paths = manifest.beforeLogin;
     if (!dialog || !stage || !image || !skipButton || !paths.length || typeof dialog.showModal !== "function") return;
 
@@ -294,7 +295,7 @@
       const maxHeight = Math.max(100, Math.min(700, window.innerHeight - 210));
       const width = Math.min(maxWidth, maxHeight * ratio);
       const height = width / ratio;
-      const dialogWidth = Math.min(window.innerWidth - 24, Math.max(280, width + 36));
+      const dialogWidth = Math.min(window.innerWidth - 24, Math.max(280, width + 38));
       dialog.style.width = dialogWidth + "px";
       stage.style.width = width + "px";
       stage.style.height = height + "px";
@@ -309,6 +310,12 @@
         refreshLabels(remaining);
       }
       refreshLabels(state.remaining);
+      const progressRatio = Math.max(0, Math.min(1, state.remaining / duration));
+      progress.style.transition = "none";
+      progress.style.transform = "scaleX(" + progressRatio + ")";
+      void progress.offsetWidth;
+      progress.style.transition = "transform " + state.remaining + "ms linear";
+      requestAnimationFrame(function () { progress.style.transform = "scaleX(0)"; });
       state.ticker = setInterval(update, 100);
       state.timer = setTimeout(function () {
         state.timer = null;
@@ -328,6 +335,8 @@
         state.timer = null;
         state.ticker = null;
         refreshLabels(state.remaining);
+        progress.style.transition = "none";
+        progress.style.transform = "scaleX(" + Math.max(0, Math.min(1, state.remaining / duration)) + ")";
       }
       state.pauses.add(reason);
       countdownLabel.textContent = "Paused — release to resume";
