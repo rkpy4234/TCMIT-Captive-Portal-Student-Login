@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "displayDurationMs": 3000,
+  "beforeLogin": [
+    "Before-login-adds/Screenshot 2026-12-02 190358.png"
+  ],
+  "afterLogin": [
+    "After-login-adds/Screenshot 2026-12-02 190346.png"
+  ]
+}

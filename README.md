@@ -23,4 +23,7 @@ Manages the text displayed on the interface and supports multilingual configurat
 
 ## js/index.js
 Handles the page's logic and interactive functions.
+
+## Manual advertisements
+Place JPG, JPEG, or PNG images in `Before-login-adds/` or `After-login-adds/`. GitHub Actions regenerates `ads-manifest.json` after image changes are pushed to `main`. See [docs/advertisement-management.md](docs/advertisement-management.md) for deployment and the authenticated landing-page requirement for after-login announcements.
 # TCMIT-Captive-Portal-Student-Login

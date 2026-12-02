@@ -36,6 +36,11 @@
           <h2 id="login-title">Students Wi-Fi</h2>
         </div>
 
+        <section class="ad-slideshow before-login-ads" id="before_login_ads" aria-label="College announcements" aria-roledescription="slideshow" tabindex="0" hidden>
+          <img class="ad-slide-image" id="before_login_ad_image" alt="College announcement" draggable="false" />
+          <span class="ad-pause-hint" aria-hidden="true">Hold to pause</span>
+        </section>
+
         <form id="login_form" novalidate>
           <div class="field-group">
             <label class="visually-hidden" for="account_input">Username</label>
@@ -83,11 +88,22 @@
       <button class="connect-btn dialog-done" id="accept_terms" type="button">I understand</button>
     </dialog>
 
+    <dialog class="after-login-ad-dialog" id="after_login_ads" aria-labelledby="after_login_ads_title">
+      <div class="dialog-header">
+        <h2 id="after_login_ads_title">College announcements</h2>
+      </div>
+      <div class="after-login-ad-stage" id="after_login_ad_stage" aria-roledescription="slideshow">
+        <img class="ad-slide-image" id="after_login_ad_image" alt="College announcement" draggable="false" />
+      </div>
+      <button class="connect-btn after-login-ad-close" id="after_login_ads_close" type="button">Got it</button>
+    </dialog>
+
     <div class="body-loading" id="body_loading" aria-hidden="true"><span class="loader"></span></div>
     <script src="./js/jquery/jquery.min.js"></script>
     <script src="./js/language.js"></script>
     <script src="./js/i18n/i18n.js"></script>
     <script src="./js/index.js"></script>
     <script src="./loadConfig.json"></script>
+    <script src="./js/ads.js"></script>
   </body>
 </html>

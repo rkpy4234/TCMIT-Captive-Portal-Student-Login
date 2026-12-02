@@ -1,0 +1,36 @@
+name: Refresh advertisement manifest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Before-login-adds/**"
+      - "After-login-adds/**"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Discover advertisement images
+        run: node tools/generate-ads-manifest.js
+
+      - name: Commit updated manifest when needed
+        run: |
+          if ! git diff --quiet -- ads-manifest.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ads-manifest.json
+            git commit -m "Update static advertisement manifest"
+            git push
+          fi
