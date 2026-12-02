@@ -1,0 +1,47 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.secret
+*secret*
+*credentials*
+*password*
+*token*
+*api-key*
+*api_key*
+*radius*
+*controller-credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+
+# Local development and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.history/
+.tools/
+node_modules/
+vendor/
+coverage/
+dist/
+build/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Local archives/backups are not source files
+*.zip
+*.7z
+*.rar
+*.bak
+*.old
