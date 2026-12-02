@@ -1,8 +1,10 @@
 {
   "version": 1,
+  "beforeLoginDisplayDurationMs": 4000,
   "displayDurationMs": 3000,
   "beforeLogin": [
-    "Before-login-adds/Screenshot 2026-12-02 192345.png"
+    "Before-login-adds/772361869_1909506626384592_2717769458051160893_n.jpg",
+    "Before-login-adds/WhatsApp Image 2026-12-02 at 7.32.45 PM.jpeg"
   ],
   "afterLogin": [
     "After-login-adds/Screenshot 2026-12-02 190346.png"

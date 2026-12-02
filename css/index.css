@@ -86,15 +86,30 @@ button { color: inherit; }
 @keyframes points-drift { to { background-position: 132px 158px, -100px 263px; } }
 
 .portal-shell { position: relative; z-index: 1; width: min(100%, 420px); margin: auto; }
-.login-panel { display: flex; flex-direction: column; align-items: stretch; padding: 36px 34px 32px; border: 1px solid var(--card-border); border-radius: 22px; color: var(--text-primary); background: var(--card-bg); box-shadow: 0 24px 72px var(--card-shadow); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.login-panel { position: relative; display: flex; flex-direction: column; align-items: stretch; padding: 36px 34px 32px; overflow: hidden; border: 1px solid var(--card-border); border-radius: 22px; color: var(--text-primary); background: var(--card-bg); box-shadow: 0 24px 72px var(--card-shadow); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 .college-logo { display: block; width: min(190px, 70%); height: auto; margin: 0 auto 27px; object-fit: contain; }
 .panel-heading { margin: 0 0 24px; text-align: center; }
 .panel-heading h2, .dialog-header h2 { margin: 0; color: var(--text-primary); font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
-.ad-slideshow[hidden], .after-login-ad-stage[hidden] { display: none !important; }
-.before-login-ads { position: relative; display: grid; place-items: center; width: 100%; min-height: 40px; max-height: 180px; margin: -6px 0 20px; overflow: hidden; border: 1px solid var(--divider); border-radius: 12px; background: rgba(2, 6, 23, .16); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.ad-slide-image { display: block; width: 100%; max-height: 180px; object-fit: contain; opacity: 0; transition: opacity .22s ease; pointer-events: none; }
+.after-login-ad-stage[hidden] { display: none !important; }
+.before-login-ad-dialog { width: auto; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 18px; overflow: auto; border: 1px solid var(--card-border); border-radius: 18px; color: var(--text-primary); background: var(--modal-bg); box-shadow: 0 28px 90px rgba(0,0,0,.45); opacity: 0; transform: translateY(8px) scale(.985); transition: opacity .2s ease, transform .2s ease; }
+.before-login-ad-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+.before-login-ad-dialog.is-closing { opacity: 0; transform: translateY(5px) scale(.99); }
+.before-login-ad-dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(5px); }
+.ad-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.ad-dialog-heading h2 { margin: 0; color: var(--text-primary); font-size: 19px; line-height: 1.25; }
+.before-ad-stage { display: grid; place-items: center; width: var(--ad-image-width, min(80vw, 640px)); height: var(--ad-image-height, min(65vh, 480px)); max-width: calc(100vw - 60px); max-height: calc(100dvh - 190px); margin: 0 auto; overflow: hidden; border-radius: 10px; background: rgba(2, 6, 23, .08); }
+.ad-slide-image { display: block; width: 100%; height: 100%; max-height: none; object-fit: contain; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .ad-slide-image.is-visible { opacity: 1; }
-.ad-pause-hint { position: absolute; right: 8px; bottom: 7px; padding: 2px 7px; border-radius: 999px; color: #fff; background: rgba(2, 6, 23, .72); font-size: 10px; line-height: 1.5; opacity: .75; pointer-events: none; }
+.ad-pause-hint { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; color: #fff; background: rgba(2, 6, 23, .72); font-size: 11px; line-height: 1.4; pointer-events: none; }
+.before-ad-stage { position: relative; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.before-ad-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ad-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px 0; }
+.ad-sequence-count { margin: 0; color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.ad-countdown-label { margin: 0; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.ad-countdown-label span { display: inline-block; min-width: 1.5em; color: var(--accent); font-size: 18px; font-variant-numeric: tabular-nums; text-align: center; }
+.before-login-ad-dialog .ad-countdown-label { color: var(--text-secondary); }
+.ad-skip-button { min-width: 68px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--divider); border-radius: 9px; color: var(--text-primary); background: var(--card-bg); cursor: pointer; font-size: 13px; font-weight: 700; }
+.ad-skip-button:hover { border-color: var(--primary); color: var(--primary); }
 .field-group { margin-bottom: 15px; }
 .rj-input { display: block; width: 100%; min-width: 0; height: 52px; padding: 0 15px; border: 1px solid var(--input-border); border-radius: 10px; outline: none; color: var(--input-text); background: var(--input-bg); transition: border-color .15s, box-shadow .15s; }
 .rj-input::placeholder { color: var(--input-placeholder); opacity: 1; }
@@ -128,8 +143,9 @@ button { color: inherit; }
 .dialog-done { display: block; width: calc(100% - 48px); margin: 0 24px 22px; }
 .after-login-ad-dialog { width: min(620px, calc(100% - 28px)); max-height: min(90vh, 700px); padding: 0 0 22px; overflow: auto; border: 1px solid var(--card-border); border-radius: 18px; color: var(--text-primary); background: var(--modal-bg); box-shadow: 0 25px 80px var(--card-shadow); }
 .after-login-ad-dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); }
-.after-login-ad-dialog .dialog-header { justify-content: center; }
+.after-login-ad-dialog .dialog-header { justify-content: center; text-align: center; }
 .after-login-ad-dialog .dialog-header h2 { text-align: center; }
+.after-login-ad-dialog .ad-countdown-label { margin-top: 5px; }
 .after-login-ad-stage { position: relative; display: grid; place-items: center; min-height: 90px; max-height: min(62vh, 500px); margin: 18px 20px; overflow: hidden; border-radius: 12px; background: rgba(2, 6, 23, .12); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .after-login-ad-stage .ad-slide-image { max-height: min(62vh, 500px); }
 .after-login-ad-close { display: block; width: calc(100% - 40px); margin: 0 20px; }
@@ -148,9 +164,11 @@ button { color: inherit; }
   .field-group { margin-bottom: 13px; }
   .terms-box { margin-top: 8px; }
   .terms-summary { display: none; }
-  .before-login-ads { max-height: 150px; margin-bottom: 17px; }
-  .before-login-ads .ad-slide-image { max-height: 150px; }
-  .ad-pause-hint { font-size: 9px; }
+  .before-login-ad-dialog { padding: 12px; border-radius: 15px; }
+  .before-ad-stage { max-width: calc(100vw - 52px); max-height: calc(100dvh - 165px); }
+  .ad-dialog-heading { margin-bottom: 10px; }
+  .ad-dialog-footer { gap: 8px; align-items: flex-start; flex-direction: column; }
+  .ad-sequence-count, .before-login-ad-dialog .ad-countdown-label { font-size: 12px; }
   .after-login-ad-dialog { padding-bottom: 18px; }
   .after-login-ad-stage { margin: 14px 14px; }
   .after-login-ad-close { width: calc(100% - 28px); margin: 0 14px; }

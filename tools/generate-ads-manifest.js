@@ -20,6 +20,7 @@ function discoverImages(folder) {
 
 const manifest = {
   version: 1,
+  beforeLoginDisplayDurationMs: 4000,
   displayDurationMs: 3000,
   beforeLogin: discoverImages(categories.beforeLogin),
   afterLogin: discoverImages(categories.afterLogin),

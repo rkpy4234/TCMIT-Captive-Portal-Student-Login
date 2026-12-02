@@ -36,11 +36,6 @@
           <h2 id="login-title">Students Wi-Fi</h2>
         </div>
 
-        <section class="ad-slideshow before-login-ads" id="before_login_ads" aria-label="College announcements" aria-roledescription="slideshow" tabindex="0" hidden>
-          <img class="ad-slide-image" id="before_login_ad_image" alt="College announcement" draggable="false" />
-          <span class="ad-pause-hint" aria-hidden="true">Hold to pause</span>
-        </section>
-
         <form id="login_form" novalidate>
           <div class="field-group">
             <label class="visually-hidden" for="account_input">Username</label>
@@ -69,6 +64,21 @@
       </section>
     </main>
 
+    <dialog class="before-login-ad-dialog" id="before_login_ads" aria-labelledby="before_login_ads_title">
+      <header class="ad-dialog-heading">
+        <h2 id="before_login_ads_title">College announcements</h2>
+        <button class="ad-skip-button" id="before_login_ads_skip" type="button">Skip</button>
+      </header>
+      <div class="before-ad-stage" id="before_login_ad_stage" tabindex="0" aria-label="Hold to pause advertisements">
+        <img class="ad-slide-image" id="before_login_ad_image" alt="College announcement" draggable="false" />
+        <span class="ad-pause-hint" aria-hidden="true">Hold to pause</span>
+      </div>
+      <footer class="ad-dialog-footer">
+        <p class="ad-sequence-count" id="before_login_ad_count">Advertisement 1 of 1</p>
+        <p class="ad-countdown-label" id="before_login_ad_countdown" aria-live="off">Closing in 4 seconds</p>
+      </footer>
+    </dialog>
+
     <dialog class="terms-dialog" id="terms_dialog" aria-labelledby="terms_title">
       <div class="dialog-header">
         <div><h2 id="terms_title">Terms and Conditions</h2></div>
@@ -90,9 +100,12 @@
 
     <dialog class="after-login-ad-dialog" id="after_login_ads" aria-labelledby="after_login_ads_title">
       <div class="dialog-header">
-        <h2 id="after_login_ads_title">College announcements</h2>
+        <div>
+          <h2 id="after_login_ads_title">College announcements</h2>
+          <p class="ad-countdown-label">Next in <span id="after_login_countdown" aria-live="off">3</span>s</p>
+        </div>
       </div>
-      <div class="after-login-ad-stage" id="after_login_ad_stage" aria-roledescription="slideshow">
+      <div class="after-login-ad-stage" id="after_login_ad_stage" aria-roledescription="slideshow" tabindex="0">
         <img class="ad-slide-image" id="after_login_ad_image" alt="College announcement" draggable="false" />
       </div>
       <button class="connect-btn after-login-ad-close" id="after_login_ads_close" type="button">Got it</button>

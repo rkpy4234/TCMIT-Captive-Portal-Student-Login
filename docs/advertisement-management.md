@@ -20,11 +20,11 @@ For GitHub Pages, the generated manifest and both image folders must be part of 
 
 ## Before-login behavior
 
-The login page loads `ads-manifest.json` asynchronously. Missing/unavailable manifest files, empty lists, and images that fail to load leave the advertisement area hidden or skip the failed image. Slides rotate every three seconds, preserve the remaining interval when held and released, and pause while the tab is hidden. Hold the image with a mouse or touch; keyboard users can focus the slideshow and hold Space or Enter. Images use `object-fit: contain` to preserve their proportions. The advertisement script does not call or modify the authentication handler.
+The login page loads `ads-manifest.json` asynchronously. Missing/unavailable manifest files, empty lists, and images that fail to load never open a popup or skip the failed image. When images exist, a modal popup displays each valid image once for four seconds with an image-count label, countdown, progress bar, and **Skip** button. The popup closes after the last image or when the last ad is skipped. Image dimensions are measured and the popup is sized to the image aspect ratio within the viewport; images use `object-fit: contain`. A close/skip sequence does not repeat during the page visit. The advertisement script does not call or modify the authentication handler.
 
 ## After-login integration requirement
 
-The manifest generator discovers the `After-login-adds/` images, and the portal includes a modal component exposed through `window.TCMITAds.showAfterLogin()`. Calling that function opens the modal, rotates available images, and closes on **Got it** without invoking logout.
+The manifest generator discovers the `After-login-adds/` images, and the portal includes a modal component exposed through `window.TCMITAds.showAfterLogin()`. Calling that function opens the modal, rotates available images with a countdown, and closes on **Got it** without invoking logout.
 
 The current login flow navigates to the controller-provided `result.logonUrl` immediately after successful authentication. This repository contains no authenticated landing page or controller callback that remains open after the authentication handshake. Therefore this captive login page cannot invoke the after-login modal after authentication without changing the existing redirect flow or integrating the hook into an authenticated landing page. No pre-authentication trigger is added. To activate after-login ads, the controller or the site that receives the authenticated student must load the manifest and `js/ads.js` and call `TCMITAds.showAfterLogin()` only after its trusted authentication state is established.
 
